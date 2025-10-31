@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dityam - Fine Fragrances</title>
+    
+    <!-- Load elegant fonts from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Reset & Base Styles --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a202c; /* text-gray-900 */
+        }
+        
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* --- Font Styles --- */
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* --- Utility Classes --- */
+        .container {
+            width: 100%;
+            max-width: 1280px; /* Corresponds to Tailwind 'container' with some padding */
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem; /* px-4 */
+            padding-right: 1rem; /* px-4 */
+        }
+        
+        /* --- Header Styles --- */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* shadow-sm */
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem; /* h-20 */
+            position: relative;
+        }
+        
+        header .nav-links {
+            display: none; /* hidden */
+        }
+
+        header .nav-links a {
+            color: #4a5568; /* text-gray-600 */
+            font-weight: 500; /* font-medium */
+            letter-spacing: 0.025em; /* tracking-wide */
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        header .nav-links a:hover {
+            color: #1a202c; /* hover:text-gray-900 */
+        }
+        
+        header .store-name {
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 700; /* font-bold */
+            color: #1a202c; /* text-gray-900 */
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            text-decoration: none;
+        }
+        
+        header .cart-link {
+            position: relative;
+            color: #4a5568; /* text-gray-600 */
+            margin-left: auto; /* ml-auto */
+            text-decoration: none;
+        }
+        
+        header .cart-link:hover {
+            color: #1a202c; /* hover:text-gray-900 */
+        }
+        
+        header .cart-link svg {
+            width: 1.5rem; /* w-6 */
+            height: 1.5rem; /* h-6 */
+        }
+
+        /* --- Main Content --- */
+        
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .hero-section .bg-image {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-section .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: #000000;
+            opacity: 0.4;
+        }
+        
+        .hero-section .hero-text {
+            position: relative;
+            z-index: 10;
+            padding: 1rem;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem; /* text-5xl */
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.125rem; /* text-lg */
+            color: #e2e8f0; /* text-gray-200 */
+            margin-bottom: 2rem;
+            max-width: 36rem; /* max-w-lg */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-section .hero-button {
+            background-color: #ffffff;
+            color: #1a202c;
+            font-weight: 700;
+            padding: 0.75rem 2.5rem; /* py-3 px-10 */
+            border-radius: 9999px; /* rounded-full */
+            font-size: 1.125rem; /* text-lg */
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .hero-section .hero-button:hover {
+            background-color: #e2e8f0; /* hover:bg-gray-200 */
+        }
+
+        /* Product Grid Section */
+        .product-section {
+            margin-top: 4rem; /* mt-16 */
+        }
+        
+        .product-section h2 {
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 2.5rem; /* mb-10 */
+            text-align: center;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem; /* gap-8 */
+        }
+        
+        /* Product Card */
+        .product-card {
+            background-color: #ffffff;
+        }
+        
+        .product-card .image-wrapper {
+            width: 100%;
+            height: 24rem; /* h-96 */
+            background-color: #f7fafc; /* bg-gray-100 */
+            overflow: hidden;
+            border-radius: 0.5rem; /* rounded-lg */
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .product-card .product-info {
+            margin-top: 1rem; /* mt-4 */
+            text-align: center;
+        }
+        
+        .product-card h3 {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 600; /* font-semibold */
+            color: #2d3748; /* text-gray-800 */
+        }
+        
+        .product-card .product-type {
+            color: #718096; /* text-gray-500 */
+            font-size: 0.875rem; /* text-sm */
+        }
+        
+        .product-card .product-price {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 500; /* font-medium */
+            color: #1a202c;
+            margin-top: 0.5rem; /* mt-2 */
+        }
+        
+        .product-card .add-to-cart-btn {
+            margin-top: 0.75rem; /* mt-3 */
+            width: 100%;
+            background-color: #1a202c; /* bg-gray-900 */
+            color: #ffffff;
+            padding: 0.75rem 1rem; /* py-3 px-4 */
+            border-radius: 9999px; /* rounded-full */
+            font-weight: 600; /* font-semibold */
+            transition: background-color 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .product-card:hover .add-to-cart-btn {
+            opacity: 1;
+        }
+        
+        .product-card .add-to-cart-btn:hover {
+            background-color: #4a5568; /* hover:bg-gray-700 */
+        }
+
+        /* Call to Action Section */
+        .cta-section {
+            background-color: #f7fafc; /* bg-gray-50 */
+            margin-top: 5rem; /* mt-20 */
+        }
+        
+        .cta-section .container {
+            padding-top: 4rem; /* py-16 */
+            padding-bottom: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .cta-section .cta-text {
+            text-align: center;
+            margin-bottom: 2rem; /* mb-8 */
+        }
+        
+        .cta-section h2 {
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 1rem; /* mb-4 */
+        }
+        
+        .cta-section p {
+            font-size: 1.125rem; /* text-lg */
+            color: #4a5568; /* text-gray-600 */
+        }
+        
+        .cta-section .cta-button-wrapper {
+            text-align: center;
+        }
+        
+        .cta-section .cta-button {
+            background-color: #1a202c; /* bg-gray-900 */
+            color: #ffffff;
+            font-weight: 700;
+            padding: 1rem 2.5rem; /* py-4 px-10 */
+            border-radius: 9999px; /* rounded-full */
+            font-size: 1.125rem; /* text-lg */
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .cta-section .cta-button:hover {
+            background-color: #4a5568; /* hover:bg-gray-700 */
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #ffffff;
+            margin-top: 4rem; /* mt-16 */
+            border-top: 1px solid #e2e8f0; /* border-t border-gray-200 */
+        }
+        
+        footer .container {
+            padding-top: 2.5rem; /* py-10 */
+            padding-bottom: 2.5rem;
+        }
+        
+        footer .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem; /* gap-8 */
+        }
+        
+        footer h4 {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 600; /* font-semibold */
+            margin-bottom: 1rem; /* mb-4 */
+        }
+        
+        footer p, footer li {
+            font-size: 0.875rem; /* text-sm */
+            color: #4a5568; /* text-gray-600 */
+        }
+        
+        footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        footer ul li {
+            margin-bottom: 0.5rem; /* space-y-2 */
+        }
+        
+        footer ul a {
+            color: #4a5568;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        footer ul a:hover {
+            color: #1a202c; /* hover:text-gray-900 */
+        }
+        
+        footer .footer-bottom {
+            margin-top: 2.5rem; /* mt-10 */
+            border-top: 1px solid #e2e8f0; /* border-t border-gray-200 */
+            padding-top: 1.5rem; /* pt-6 */
+            text-align: center;
+            color: #718096; /* text-gray-500 */
+            font-size: 0.875rem; /* text-sm */
+        }
+        
+        /* --- Responsive Styles --- */
+        
+        /* Small screens (sm: 640px) */
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 1.5rem; /* sm:px-6 */
+                padding-right: 1.5rem;
+            }
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr); /* sm:grid-cols-2 */
+            }
+        }
+        
+      
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header>
+        <nav class="container">
+            <!-- Navigation Links (Left) -->
+            <div class="nav-links">
+                <a href="#">Shop</a>
+                <a href="#">Collections</a>
+                <a href="#">About</a>
+            </div>
+
+            <!-- Store Name (Center) -->
+            <a href="#" class="store-name font-display">
+                Dityam
+            </a>
+
+            <!-- Cart Icon Button (Right) -->
+            <a href="#" class="cart-link">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <!-- Background Image -->
+            <div class="bg-image" style="background-image: url('https://tse2.mm.bing.net/th/id/OIP.rFAft1wPskdw4ZLN7Sd3XgHaEE?rs=1&pid=ImgDetMain&o=7&rm=3');">
+            </div>
+            <!-- Overlay -->
+            <div class="bg-overlay"></div>
+            
+            <!-- Hero Text -->
+            <div class="hero-text">
+                <h1>An Ode to Elegance</h1>
+                <p>Discover scents that define you. Crafted from the world's finest ingredients.</p>
+                <a href="#" class="hero-button">
+                    Discover Now
+                </a>
+            </div>
+        </section>
+
+        <!-- PRODUCT GRID -->
+        <section class="container product-section">
+            <h2 class="font-display">Featured Collection</h2>
+            <div id="product-grid" class="product-grid">
+                
+                <!-- Product Card 1 -->
+                <div class="product-card">
+                    <div class="image-wrapper">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.T8PmcxrO-UYwhxBdkrW0uQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Perfume Bottle">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="font-display">MARINER</h3>
+                        <p class="product-type">Eau de Parfum</p>
+                        <p class="product-price">$210.00</p>
+                        <a href="#" class="add-to-cart-btn">Add to Cart</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card">
+                    <div class="image-wrapper">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.k6lszQIDEW0lmV8zMfp4BwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Perfume Bottle">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="font-display">GODFATHER</h3>
+                        <p class="product-price">$175.00</p>
+                        <a href="#" class="add-to-cart-btn">Add to Cart</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card">
+                    <div class="image-wrapper">
+                        <img src="https://m.media-amazon.com/images/I/51pmW7q92rL._SY355_.jpg" alt="Perfume Bottle">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="font-display">MAFIA</h3>
+                        <p class="product-price">$295.00</p>
+                        <a href="#" class="add-to-cart-btn">Add to Cart</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card">
+                    <div class="image-wrapper">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.1rYltw8xbaaa65w0hqrIRgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Perfume Bottle">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="font-display">WHISKEY SMOKE</h3>
+                        <p class="product-price">$350.00</p>
+                        <a href="#" class="add-to-cart-btn">Add to Cart</a>
+                    </div>
+                </div>
+
+</body>
+</html>
+
